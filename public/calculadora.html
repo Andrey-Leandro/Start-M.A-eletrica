@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#101F36" name="theme-color"/>
+<link href="static/img/favicon.png" rel="icon" type="image/png"/>
+<meta content="Start M.A Elétrica: climatização, instalações e manutenções elétricas em Jandira e região." name="description"/>
+<meta content="website" property="og:type"/>
+<meta content="Start M.A Elétrica | Elétrica e Climatização" property="og:title"/>
+<meta content="Serviços de elétrica e climatização em Jandira e região." property="og:description"/>
+<title>Calculadora de Consumo de Energia | Start M.A Elétrica</title>
+<!-- Fontes da identidade visual -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- CSS compartilhado por todas as páginas -->
+<link href="static/css/style.css" rel="stylesheet"/>
+<!-- Espaço reservado para estilos/metadados de páginas específicas -->
+<meta content="index, follow" name="robots"/>
+</head>
+<body class="page-calculadora">
+<!-- Acesso rápido para quem navega por teclado -->
+<a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
+<!-- CABEÇALHO -->
+<header class="site-header" id="topo">
+<div class="container nav-row">
+<!-- Marca da empresa: o texto continua visível se a logo faltar -->
+<a aria-label="Start M.A Elétrica — página inicial" class="brand" href="index.html">
+<img alt="" height="44" onerror="this.hidden=true" src="static/img/logotipo.png" width="44"/>
+<span>
+                    START <b>M.A</b>
+<small>ELÉTRICA</small>
+</span>
+</a>
+<!-- Abertura e fechamento feitos por static/js/main.js -->
+<button aria-controls="nav-menu" aria-expanded="false" aria-label="Abrir menu" class="menu-toggle" type="button">☰</button>
+<nav aria-label="Navegação principal" class="nav-menu" id="nav-menu">
+<a href="index.html#inicio">Início</a>
+<a href="index.html#servicos">Serviços</a>
+<a href="index.html#projetos">Projetos</a>
+<a href="index.html#sobre">Sobre</a>
+<a aria-current="page" href="calculadora.html">Calculadora</a>
+<a class="btn btn-red nav-cta" href="orcamento.html">
+                    Pedir orçamento
+                </a>
+</nav>
+</div>
+</header>
+<!-- CONTEÚDO INDIVIDUAL DE CADA PÁGINA -->
+<main id="conteudo-principal" tabindex="-1">
+<!-- ===================================================== -->
+<!-- 01. APRESENTAÇÃO DA FERRAMENTA                        -->
+<!-- ===================================================== -->
+<section aria-labelledby="titulo-calculadora" class="page-banner">
+<div class="container">
+<span class="eyebrow">START M.A ELÉTRICA • FERRAMENTA GRATUITA</span>
+<h1 id="titulo-calculadora">Calculadora de consumo elétrico.</h1>
+<p>
+            Descubra uma estimativa de quanta energia um aparelho consome
+            e quanto esse uso pode representar no mês.
+        </p>
+</div>
+</section>
+<!-- ===================================================== -->
+<!-- 02. FORMULÁRIO E RESULTADOS                           -->
+<!-- ===================================================== -->
+<section aria-labelledby="titulo-simulacao" class="section light">
+<div class="container calc-layout">
+<!-- Esquerda: dados do equipamento -->
+<form class="form-card" id="calc-form">
+<span class="eyebrow red">SIMULAÇÃO DE ENERGIA</span>
+<h2 id="titulo-simulacao">Informe os dados do aparelho.</h2>
+<p>
+                Use a potência indicada na etiqueta ou no manual.
+                O cálculo considera uma potência constante durante o uso.
+            </p>
+<div class="calc-field"><label for="preset">Exemplos rápidos de potência</label>
+<select id="preset"><option value="">Personalizado — informar potência</option><option value="12">Lâmpada LED (exemplo: 12 W)</option><option value="100">Televisão (exemplo: 100 W)</option><option value="1500">Ar-condicionado (exemplo: 1.500 W)</option><option value="5500">Chuveiro elétrico (exemplo: 5.500 W)</option></select>
+<small class="field-help">São valores ilustrativos. Utilize a potência real do seu equipamento para uma estimativa melhor.</small></div>
+<div class="calc-field"><label for="nome-equipamento">Nome do equipamento (opcional)</label><input id="nome-equipamento" maxlength="60" placeholder="Ex.: Ar-condicionado da sala" type="text"/></div><div class="calc-field">
+<label for="potencia">Potência do aparelho (W) *</label>
+<input aria-describedby="ajuda-potencia" id="potencia" inputmode="decimal" min="1" name="potencia" required="" step="any" type="number" value="1500"/>
+<small class="field-help" id="ajuda-potencia">
+                    Exemplo: um aparelho de 1.500 W equivale a 1,5 kW.
+                </small>
+</div>
+<div class="calc-field">
+<label for="horas">Horas de uso por dia *</label>
+<input aria-describedby="ajuda-horas" id="horas" inputmode="decimal" max="24" min="0" name="horas" required="" step="any" type="number" value="2"/>
+<small class="field-help" id="ajuda-horas">
+                    Pode usar valores decimais. Exemplo: 1,5 h = 1 hora e 30 minutos.
+                </small>
+</div>
+<div class="calc-field">
+<label for="dias">Dias de uso no período *</label>
+<input aria-describedby="ajuda-dias" id="dias" inputmode="numeric" max="31" min="1" name="dias" required="" step="1" type="number" value="30"/>
+<small class="field-help" id="ajuda-dias">
+                    Digite de 1 a 31 dias. O padrão é 30 dias.
+                </small>
+</div>
+<div class="calc-field">
+<label for="tarifa">Tarifa de energia (R$/kWh) *</label>
+<input aria-describedby="ajuda-tarifa" id="tarifa" inputmode="decimal" min="0" name="tarifa" required="" step="any" type="number" value="0.95"/>
+<small class="field-help" id="ajuda-tarifa">
+                    R$ 0,95 é apenas um exemplo, não uma tarifa oficial.
+                    Consulte sua fatura para informar o valor aplicável.
+                </small>
+</div>
+<button class="btn btn-red full" id="btn-calcular" type="submit">
+                Calcular consumo <span aria-hidden="true">↗</span>
+</button><button class="btn btn-dark full" id="btn-adicionar" type="button">Adicionar à comparação +</button>
+<noscript>
+<p class="privacy-note">
+                    Ative o JavaScript no navegador para usar esta calculadora.
+                </p>
+</noscript>
+<p class="privacy-note">
+                A simulação é feita no seu navegador e não envia estes
+                números ao servidor da empresa.
+            </p>
+</form>
+<!-- Direita: resultado da simulação -->
+<div class="calc-results">
+<section aria-labelledby="titulo-resultado" class="result-card">
+<span class="eyebrow">RESULTADO ESTIMADO</span>
+<h2 id="titulo-resultado">Seu consumo no período.</h2>
+<p>Energia consumida</p>
+<strong aria-atomic="true" aria-live="polite" id="resultado-kwh" role="status">— kWh</strong>
+<hr/>
+<p>Custo estimado de energia</p>
+<strong aria-atomic="true" aria-live="polite" id="resultado-valor" role="status">—</strong>
+<small>
+                    Valores aproximados. O resultado depende da potência
+                    informada, do tempo de uso e da tarifa escolhida.
+                    Tributos, bandeiras e outras cobranças só estarão
+                    refletidos se estiverem incluídos na tarifa usada.
+                </small>
+</section>
+<aside aria-labelledby="titulo-entenda" class="side-info">
+<span class="eyebrow red">ENTENDA O CÁLCULO</span>
+<h2 id="titulo-entenda">Como chegamos ao resultado?</h2>
+<p>
+                    Primeiro transformamos watts em quilowatts.
+                    Depois multiplicamos pelas horas e pelos dias de uso.
+                    Por fim, aplicamos a tarifa de energia informada.
+                </p>
+<div class="info-box">
+<strong>Consumo (kWh)</strong>
+<p>Potência (W) ÷ 1.000 × horas por dia × dias</p>
+<strong>Custo estimado (R$)</strong>
+<p>Consumo (kWh) × tarifa (R$/kWh)</p>
+</div>
+</aside>
+</div>
+</div>
+</section>
+<!-- ===================================================== -->
+<!-- 03. ORIENTAÇÃO E CONTATO                              -->
+<!-- ===================================================== -->
+<section aria-labelledby="titulo-comparativo" class="equipment-section" id="comparativo"><div class="container">
+<div class="section-heading"><span class="eyebrow red">FERRAMENTA EXTRA</span><h2 id="titulo-comparativo">Compare mais de um aparelho.</h2><p>Adicione equipamentos para ver o consumo e custo estimados de cada um. Tudo é calculado localmente, sem cadastro ou envio de dados.</p></div>
+<div class="equipment-box"><p id="lista-vazia">Nenhum aparelho adicionado. Faça uma simulação acima e clique em “Adicionar à comparação”.</p>
+<div class="table-scroll"><table hidden="" id="tabela-equipamentos"><thead><tr><th>Equipamento</th><th>Consumo</th><th>Custo</th><th><span class="sr-only">Remover</span></th></tr></thead><tbody id="itens-equipamentos"></tbody></table></div>
+<div class="equipment-total" hidden="" id="total-comparativo"><div><small>Consumo total</small><strong id="total-kwh">0 kWh</strong></div><div><small>Custo total estimado</small><strong id="total-reais">R$ 0,00</strong></div><button class="btn btn-soft" id="btn-limpar-lista" type="button">Limpar lista</button></div>
+</div><p class="privacy-note">A soma pressupõe que cada aparelho foi configurado com seu próprio período de uso. Não corresponde ao total da fatura de energia.</p></div></section><section aria-labelledby="titulo-ajuda" class="section dark-feature">
+<div class="container feature-grid">
+<div>
+<span class="eyebrow">PRECISA DE AJUDA?</span>
+<h2 id="titulo-ajuda">Elétrica e climatização com atendimento personalizado.</h2>
+<p>
+                A calculadora é uma ferramenta educativa.
+                Para dúvidas sobre instalações, manutenção elétrica ou
+                ar-condicionado, descreva sua necessidade para a equipe.
+            </p>
+<a class="btn btn-red" href="orcamento.html">
+                Solicitar orçamento <span aria-hidden="true">↗</span>
+</a>
+</div>
+<div class="feature-panel">
+<span>IMPORTANTE</span>
+<h3>O consumo real pode variar.</h3>
+<p>
+                Equipamentos como ar-condicionado e refrigeradores podem
+                alternar períodos de maior e menor potência. Por isso,
+                a estimativa não substitui medições nem o valor da fatura.
+            </p>
+<hr/>
+<span>CONTATO</span>
+<h3>Start M.A Elétrica</h3>
+<p>(11) 94793-3155 • Jandira — SP</p>
+</div>
+</div>
+</section>
+</main>
+<!-- RODAPÉ -->
+<footer class="footer">
+<div class="container footer-grid">
+<div>
+<h3>Start M.A Elétrica</h3>
+<p>
+                    Climatização, instalações e manutenções elétricas.
+                    Entre em contato para consultar a disponibilidade de atendimento.
+                </p>
+</div>
+<div>
+<h3>Contato</h3>
+<p>WhatsApp: (11) 94793-3155</p><p>Fixo: <a href="tel:+551147078058">(11) 4707-8058</a></p><p><a href="mailto:start.m.aeletrica@gmail.com">start.m.aeletrica@gmail.com</a></p>
+<p>Jandira — São Paulo</p>
+<a href="https://wa.me/5511947933155" rel="noopener noreferrer" target="_blank">Falar pelo WhatsApp</a>
+</div>
+<div>
+<h3>Informações da empresa</h3>
+<p>Marcelo Rodrigues Eugenio</p>
+<p>CNPJ: 29.598.655/0001-95</p>
+<a href="orcamento.html">Solicitar orçamento</a>
+<p><a aria-label="Área do proprietário" href="admin.html">Área do proprietário</a></p></div>
+</div>
+<div class="container footer-bottom">
+            © <span id="ano">2026</span> Start M.A Elétrica. Todos os direitos reservados.
+        </div>
+</footer>
+<!-- ATALHO FLUTUANTE DE CONTATO -->
+<a aria-label="Conversar com a Start M.A Elétrica pelo WhatsApp" class="whatsapp-float" href="https://wa.me/5511947933155?text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20um%20atendimento." rel="noopener noreferrer" target="_blank">WhatsApp ↗</a>
+<!-- JavaScript compartilhado por todas as páginas -->
+<script defer="" src="static/js/main.js"></script>
+<!-- JavaScript específico de cada página -->
+<!-- O JS faz os cálculos e atualiza os dois resultados na tela. -->
+<script defer="" src="static/js/calculadora.js"></script>
+</body>
+</html>
