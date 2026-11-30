@@ -1,4 +1,4 @@
-# Start M.A Elétrica 2.0
+# Start M.A Elétrica 2.1
 
 Site institucional responsivo + solicitações de orçamento + painel privado + geração de PDF comercial. HTML/CSS/JS, Node.js, Netlify Functions e Netlify Blobs. Não precisa de Render, Python, Supabase nem Cloudflare. Imagens ilustrativas originais preservadas.
 
@@ -34,3 +34,11 @@ Instale Node.js 22. Execute `npm install` e `npm run dev` (usa Netlify CLI; aute
 - Dados e orçamentos ficam no armazenamento Blobs do projeto, não no repositório. Faça backups periódicos; não exclua o projeto Netlify sem exportar os dados. O histórico guarda a última versão de cada orçamento, não revisões anteriores. A exclusão no painel é definitiva. Não há notificação automática por e-mail ou WhatsApp: o proprietário deve consultar o painel. O botão WhatsApp público é alternativa manual e não cria solicitação no painel.
 - Defina uma política de retenção/privacidade adequada à LGPD antes de abrir ao público; atenda solicitações de exclusão. Não peça documentos pessoais sensíveis. Use o plano Netlify adequado ao volume de acessos.
 - Para invalidar todas as sessões, altere `ADMIN_SESSION_SECRET` e faça novo deploy. Troque a senha em caso de suspeita de exposição. O repositório nunca deve conter segredos reais.
+
+## 6. Atualização 2.1 — Gestão mobile e orçamento manual
+- Não crie outro projeto Netlify. Copie esta versão para a raiz da pasta clonada do repositório existente, preservando `.git`, e substitua os arquivos solicitados. Commit e Push pelo GitHub Desktop. O armazenamento `start-ma-requests-v2` e as variáveis de ambiente permanecem os mesmos.
+- No painel, clique em **+ Novo orçamento**. Nome e serviço são obrigatórios; telefone, local, ambiente e descrição são opcionais. Informe os itens e condições comerciais, salve e baixe o PDF. A origem Manual ou Site aparece no histórico.
+- No iPhone, abra `/admin.html` no Safari, toque em Compartilhar (ou menu de página > Compartilhar), Adicionar à Tela de Início, ative Abrir como App da Web se disponível, e toque em Adicionar. Abra o ícone Start M.A e entre com a senha existente.
+- Após salvar, o botão Compartilhar PDF aparece quando o dispositivo permite compartilhar arquivos. Escolha WhatsApp ou Salvar em Arquivos. Se não aparecer ou falhar, use Baixar PDF e compartilhe pelo app Arquivos. O envio ao cliente continua manual.
+- O aplicativo precisa de internet; não guarda dados privados nem PDFs no cache do service worker. Não é aplicativo nativo da App Store. Sessão de 8 horas mantida; histórico compartilhado pelo servidor.
+- Teste no iPhone após o deploy: login, novo orçamento manual, salvar, PDF, compartilhar e consulta de registros antigos. Teste também o formulário público.

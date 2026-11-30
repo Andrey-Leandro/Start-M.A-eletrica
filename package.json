@@ -1,1 +1,1 @@
-{"name":"start-ma-eletrica","version":"2.0.0","private":true,"type":"module","engines":{"node":">=20"},"scripts":{"build":"node scripts/build.mjs","test":"node --test tests/*.test.mjs","dev":"npx netlify-cli dev"},"dependencies":{"@netlify/blobs":"10.7.13"}}
+{"name":"start-ma-eletrica","version":"2.1.0","private":true,"type":"module","engines":{"node":">=20"},"scripts":{"build":"node scripts/build.mjs","test":"node --test tests/*.test.mjs","dev":"npx netlify-cli dev"},"dependencies":{"@netlify/blobs":"10.7.13"}}
