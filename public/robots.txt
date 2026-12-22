@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://startmaeletrica.com.br/sitemap.xml
